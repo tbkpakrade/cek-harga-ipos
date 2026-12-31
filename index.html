@@ -60,9 +60,15 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function beep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type="square";o.frequency.value=1850;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.095);o.onended=()=>c.close()}catch(e){}}
 function setConnection(ok,msg){const p=document.getElementById("connectionPill");p.textContent=msg|| (ok?"ONLINE":"OFFLINE");p.style.background=ok?"#e4f4eb":"#fff0ef";p.style.color=ok?"#176b3a":"#a52d27"}
 async function loadProducts(showError=true){
- const {data,error}=await db.from("products").select("barcode,nama,harga").order("nama");
- if(error){setConnection(false,"KONEKSI GAGAL");if(showError)document.getElementById("scanStatus").textContent="Gagal mengambil database online: "+error.message;return false}
- products=(data||[]).map(p=>({barcode:String(p.barcode),name:p.nama,price:Number(p.harga)}));setConnection(true,"ONLINE");renderAll();return true;
+ let all=[],from=0,step=1000;
+ while(true){
+  const {data,error}=await db.from("products").select("barcode,nama,harga").order("nama").range(from,from+step-1);
+  if(error){setConnection(false,"KONEKSI GAGAL");if(showError)document.getElementById("scanStatus").textContent="Gagal mengambil database online: "+error.message;return false}
+  all=all.concat(data||[]);
+  if(!data||data.length<step)break;
+  from+=step;
+ }
+ products=all.map(p=>({barcode:String(p.barcode),name:p.nama,price:Number(p.harga)}));setConnection(true,"ONLINE");renderAll();return true;
 }
 function subscribeProducts(){
  if(channel)db.removeChannel(channel);
