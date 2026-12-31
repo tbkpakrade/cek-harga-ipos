@@ -4,60 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102a43">
-<title>iPOS Price Checker — Demo</title>
+<title>Cek Harga iPOS</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:18px 14px 34px;max-width:560px;margin:auto;background:#f3f6f8;color:#172b3a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;margin:7px 2px 18px}h1{font-size:20px;margin:0}.muted{color:#708190;font-size:13px}.pill{background:#e3f5e9;color:#167343;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:700}
-.card{background:white;border:1px solid #e1e8ee;border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #102a4308}
-.hero{background:#102a43;color:white;border-radius:18px;padding:21px;text-align:center}.hero .ico{font-size:38px}.hero p{font-size:13px;color:#c8d5e0;margin:6px 0 0}
-button{border:0;border-radius:11px;padding:13px 14px;background:#1267a5;color:white;font-size:15px;font-weight:700;width:100%;cursor:pointer}button.alt{background:#eaf0f4;color:#23465e}input{width:100%;border:1px solid #ccd7df;border-radius:11px;padding:13px;font-size:16px;margin:7px 0 10px;background:#fff;color:#172b3a}
-.label{font-size:11px;letter-spacing:.7px;color:#718292;font-weight:800}.price{font-size:32px;color:#13804a;font-weight:850;margin-top:6px}.name{font-size:19px;font-weight:800;margin:8px 0 4px}.hidden{display:none}.row{display:flex;gap:8px}.row>*{flex:1}.notice{background:#eef4f7;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;color:#536b7c}.tabs{display:flex;gap:7px;margin:14px 0}.tabs button{font-size:13px;padding:11px 5px}.active{background:#102a43}.item{padding:12px 0;border-bottom:1px solid #edf1f4}.item:last-child{border:0}.item strong{display:block}.item small{display:block;color:#708190;margin:3px 0}.status{font-size:13px;margin-top:10px;line-height:1.5}footer{text-align:center;color:#81909c;font-size:11px;margin-top:20px}
+*{box-sizing:border-box}body{margin:0;padding:16px 14px 36px;max-width:600px;margin:auto;background:#f3f6f8;color:#172b3a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 16px}h1{font-size:21px;margin:0}.pill{background:#e4f4eb;color:#176b3a;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:750}
+.hero{background:#102a43;color:white;border-radius:18px;padding:18px;margin-bottom:13px}.hero p{color:#d6e2eb;font-size:14px;line-height:1.5;margin:8px 0 0}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1}.tabs button.active{background:#102a43}.tabs button:not(.active){background:#e5edf3;color:#173b56}
+.card{background:white;border:1px solid #e1e8ee;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #102a4308}
+button,input,select{font:inherit}button{border:0;border-radius:11px;padding:12px 14px;background:#1267a5;color:white;font-weight:700;cursor:pointer}button.secondary{background:#eaf1f6;color:#173b56}button.danger{background:#fff0ef;color:#a52d27}button:disabled{opacity:.5}
+input{width:100%;padding:12px;border:1px solid #cbd6df;border-radius:10px;margin:6px 0 12px;background:white;color:#172b3a}
+label{display:block;font-size:13px;font-weight:700;color:#43596a;margin-top:8px}.muted,.status{color:#718292;font-size:13px;line-height:1.45}.label{font-size:11px;letter-spacing:.7px;color:#718292;font-weight:800}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+video{width:100%;background:#101820;border-radius:13px;max-height:340px;object-fit:cover;display:none;margin-top:12px}
+.price{font-size:32px;color:#13804a;font-weight:850;margin-top:6px}.name{font-size:19px;font-weight:750;margin:5px 0}.item{padding:12px 0;border-bottom:1px solid #edf1f4}.item:last-child{border:0}.itemrow{display:flex;justify-content:space-between;gap:10px;align-items:center}.itemrow button{padding:8px 10px;font-size:12px}.hidden{display:none!important}.notice{padding:11px 12px;border-radius:10px;background:#fff7e5;color:#765313;font-size:12px;line-height:1.45;margin-top:10px}.ok{background:#eaf7ef;color:#176b3a}.divider{height:1px;background:#edf1f4;margin:14px 0}
 </style>
 </head>
 <body>
-<header><div><h1>IPOS PRICE CHECKER</h1><div class="muted">Demo pengecek harga jual</div></div><span class="pill">MODE DEMO</span></header>
-<div class="hero"><div class="ico">▥</div><b>SCAN BARCODE BARANG</b><p>Ambil foto barcode atau masukkan nomornya</p></div>
-<div class="tabs"><button id="tScan" class="active" onclick="tab('scan')">Scan / Cari</button><button id="tData" class="alt" onclick="tab('data')">Daftar barang</button></div>
+<header><h1>IPOS PRICE CHECKER</h1><span class="pill">DEMO</span></header>
+<div class="hero"><b>CEK HARGA BARANG</b><p>Scan barcode untuk melihat nama dan harga jual. Admin dapat mengelola data barang dari menu khusus.</p></div>
+<div class="tabs"><button id="scanTab" class="active" onclick="showTab('scan')">Scan / Cari</button><button id="listTab" onclick="showTab('list')">Daftar barang</button><button id="adminTab" onclick="showTab('admin')">Admin</button></div>
+
 <section id="scan">
  <div class="card">
-  <div class="label">SCAN DENGAN KAMERA</div>
-  <p class="muted">Tekan tombol di bawah. iPhone akan membuka kamera untuk mengambil foto barcode.</p>
-  <input id="photo" type="file" accept="image/*" capture="environment" hidden>
-  <button onclick="document.getElementById('photo').click()">📷 Buka kamera / foto barcode</button>
-  <div id="cameraStatus" class="status muted">Jika pembacaan otomatis tidak didukung Safari, masukkan nomor barcode secara manual di bawah.</div>
+  <div class="label">PEMINDAI BARCODE OTOMATIS</div>
+  <div class="actions" style="margin-top:10px"><button id="startBtn" onclick="startScan()">Buka Kamera & Scan</button><button id="stopBtn" class="secondary" onclick="stopScan()" disabled>Stop</button></div>
+  <video id="video" playsinline muted></video>
+  <div id="scanStatus" class="status">Tekan tombol kamera, izinkan akses kamera, lalu arahkan barcode ke kamera.</div>
  </div>
  <div class="card">
-  <div class="label">ATAU MASUKKAN BARCODE</div>
-  <input id="code" inputmode="numeric" placeholder="Ketik nomor barcode" autocomplete="off">
-  <button onclick="findItem()">Cek harga</button>
+  <div class="label">CARI MANUAL</div>
+  <input id="barcodeInput" inputmode="numeric" placeholder="Masukkan nomor barcode">
+  <button style="width:100%" onclick="lookup(document.getElementById('barcodeInput').value)">Cari Harga</button>
  </div>
- <div id="result" class="card hidden"></div>
- <div class="notice">Data demo: 4 barang contoh. Ini belum berisi data asli iPOS. Fitur foto barcode mencoba pembacaan melalui Barcode Detection API jika browser mendukungnya.</div>
+ <div class="card" id="result"><div class="muted">Hasil pencarian akan muncul di sini.</div></div>
 </section>
-<section id="data" class="hidden">
- <div class="card"><div class="label">DATABASE CONTOH</div><input id="q" placeholder="Cari nama atau barcode..." oninput="render()"><div id="items"></div></div>
+
+<section id="list" class="hidden">
+ <div class="card"><b>Daftar barang</b><div class="muted" id="count"></div><div id="items"></div></div>
 </section>
-<footer>iPOS Price Checker • Prototipe percobaan • Data contoh</footer>
+
+<section id="admin" class="hidden">
+ <div class="card" id="loginCard">
+  <b>Login Admin</b>
+  <p class="muted">Menu ini untuk mengelola data barang pada perangkat ini.</p>
+  <div id="pinSetup" class="hidden">
+   <label>Buat PIN admin baru (minimal 4 digit)</label><input id="newPin" type="password" inputmode="numeric" placeholder="Buat PIN">
+   <label>Ulangi PIN</label><input id="confirmPin" type="password" inputmode="numeric" placeholder="Ulangi PIN">
+   <button style="width:100%" onclick="createPin()">Simpan PIN Admin</button>
+  </div>
+  <div id="pinLogin">
+   <label>PIN Admin</label><input id="adminPin" type="password" inputmode="numeric" placeholder="Masukkan PIN">
+   <button style="width:100%" onclick="login()">Masuk Admin</button>
+  </div>
+  <div id="loginMsg" class="status"></div>
+ </div>
+ <div id="adminPanel" class="hidden">
+  <div class="card">
+   <div class="itemrow"><b id="formTitle">Tambah barang</b><button class="secondary" onclick="logout()">Keluar Admin</button></div>
+   <input id="editOriginal" class="hidden">
+   <label>Barcode</label><input id="fBarcode" inputmode="numeric" placeholder="Contoh: 8991234567890">
+   <label>Nama barang</label><input id="fName" placeholder="Nama produk">
+   <label>Harga jual (angka)</label><input id="fPrice" inputmode="numeric" placeholder="Contoh: 12000">
+   <div class="actions"><button onclick="saveProduct()">Simpan barang</button><button class="secondary" onclick="clearForm()">Kosongkan</button></div>
+   <div id="formMsg" class="status"></div>
+  </div>
+  <div class="card">
+   <b>Impor / Ekspor data</b>
+   <p class="muted">Format CSV: barcode,nama,harga. Impor akan memperbarui produk dengan barcode sama dan menambahkan barcode baru.</p>
+   <div class="actions"><button class="secondary" onclick="document.getElementById('csvFile').click()">Impor CSV</button><button class="secondary" onclick="exportCSV()">Ekspor CSV</button></div>
+   <input id="csvFile" type="file" accept=".csv,text/csv" class="hidden" onchange="importCSV(event)">
+   <div id="csvMsg" class="status"></div>
+   <div class="divider"></div>
+   <button class="danger" onclick="resetDemo()">Kembalikan data demo</button>
+   <div class="notice">Data tersimpan di penyimpanan Safari pada perangkat ini. Hapus data situs/browser dapat menghapus data aplikasi.</div>
+  </div>
+  <div class="card"><b>Kelola produk</b><div id="adminItems"></div></div>
+ </div>
+</section>
+
+<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
 <script>
-const seed=[
- {code:"8991234567890",name:"Roti Tawar",price:12000},
- {code:"8991234567891",name:"Roti Burger",price:15000},
- {code:"8991234567892",name:"Roti John",price:18000},
- {code:"8991234567893",name:"Roti Manis",price:5000}
+const defaults=[
+ {barcode:"8991234567890",name:"Roti Tawar",price:12000},
+ {barcode:"8991234567891",name:"Roti Burger",price:15000},
+ {barcode:"8991234567892",name:"Roti John",price:18000},
+ {barcode:"8991234567893",name:"Roti Manis",price:5000}
 ];
-let db;try{db=JSON.parse(localStorage.getItem("ipos_price_demo")||"null")||seed}catch(e){db=seed}
-const rupiah=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
-function tab(t){document.getElementById("scan").classList.toggle("hidden",t!=="scan");document.getElementById("data").classList.toggle("hidden",t!=="data");document.getElementById("tScan").className=t==="scan"?"active": "alt";document.getElementById("tData").className=t==="data"?"active":"alt";if(t==="data")render()}
-function findItem(code){code=(code||document.getElementById("code").value).trim();document.getElementById("code").value=code;let p=db.find(x=>x.code===code),r=document.getElementById("result");r.classList.remove("hidden");r.innerHTML=p?`<div class="label">BARANG DITEMUKAN</div><div class="name">${esc(p.name)}</div><div class="muted">Barcode: ${esc(p.code)}</div><hr style="border:0;border-top:1px solid #edf1f4;margin:14px 0"><div class="label">HARGA JUAL</div><div class="price">${rupiah(p.price)}</div>`:`<b>Barang tidak ditemukan</b><p class="muted">Barcode ${esc(code)} belum ada dalam database contoh.</p>`}
-function render(){let q=(document.getElementById("q").value||"").toLowerCase();document.getElementById("items").innerHTML=db.filter(p=>p.name.toLowerCase().includes(q)||p.code.includes(q)).map(p=>`<div class="item"><strong>${esc(p.name)}</strong><small>${esc(p.code)}</small><b>${rupiah(p.price)}</b></div>`).join("")||"<p class='muted'>Tidak ditemukan.</p>"}
+let products=JSON.parse(localStorage.getItem("ipos_demo_products")||"null")||defaults;
+let reader=null,adminOn=false,lastCode="",lastAt=0;
+const rupiah=n=>"Rp"+Number(n).toLocaleString("id-ID");
+function persist(){localStorage.setItem("ipos_demo_products",JSON.stringify(products));renderAll()}
+function showTab(t){["scan","list","admin"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==t));["scanTab","listTab","adminTab"].forEach((x,i)=>document.getElementById(x).classList.toggle("active",["scan","list","admin"][i]===t));if(t==="list")renderList();if(t==="admin")refreshAdmin()}
+let audioCtx=null;
+function scannerBeep(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='square';osc.frequency.setValueAtTime(1900,audioCtx.currentTime);gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(0.16,audioCtx.currentTime+0.008);gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.105);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+0.11)}catch(e){}}
+function lookup(code,fromScanner=false){code=String(code||"").trim();if(!code)return;if(fromScanner)scannerBeep();document.getElementById("barcodeInput").value=code;const p=products.find(x=>x.barcode===code);document.getElementById("result").innerHTML=p?`<div class="label">NAMA BARANG</div><div class="name">${esc(p.name)}</div><div class="label">BARCODE</div><div>${esc(p.barcode)}</div><div class="label" style="margin-top:15px">HARGA JUAL</div><div class="price">${rupiah(p.price)}</div>`:`<b>Barcode tidak ditemukan</b><p class="muted">${esc(code)}</p><button class="secondary" onclick="showTab('admin')">Masuk menu Admin untuk menambahkan</button>`}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.getElementById("code").addEventListener("keydown",e=>{if(e.key==="Enter")findItem()});
-document.getElementById("photo").addEventListener("change",async e=>{
- const f=e.target.files&&e.target.files[0],s=document.getElementById("cameraStatus");if(!f)return;
- if(!("BarcodeDetector" in window)){s.textContent="Foto berhasil diambil, tetapi Safari pada perangkat ini belum menyediakan pembaca barcode bawaan. Gunakan input barcode manual untuk demo ini.";return}
- try{const bmp=await createImageBitmap(f);const detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","itf"]});const codes=await detector.detect(bmp);if(codes.length){s.textContent="Barcode terbaca: "+codes[0].rawValue;findItem(codes[0].rawValue)}else{s.textContent="Barcode belum terbaca. Coba foto lebih dekat dan pastikan barcode fokus."}}catch(err){s.textContent="Tidak dapat membaca foto barcode di browser ini. Silakan masukkan barcode manual."}
-});
-render();
+async function startScan(){const status=document.getElementById("scanStatus"),video=document.getElementById("video");if(!window.ZXing){status.textContent="Pustaka pemindai gagal dimuat. Periksa internet lalu muat ulang.";return}try{reader=new ZXing.BrowserMultiFormatReader();document.getElementById("startBtn").disabled=true;document.getElementById("stopBtn").disabled=false;video.style.display="block";status.textContent="Meminta izin kamera…";const devices=await ZXing.BrowserCodeReader.listVideoInputDevices();const deviceId=devices.length?devices[devices.length-1].deviceId:undefined;status.textContent="Arahkan barcode ke kamera. Pemindaian otomatis aktif.";await reader.decodeFromVideoDevice(deviceId,video,(result,err)=>{if(result){const code=result.getText(),now=Date.now();if(code!==lastCode||now-lastAt>1600){lastCode=code;lastAt=now;lookup(code,true);status.textContent="Barcode terbaca: "+code+". Arahkan barcode berikutnya untuk scan lagi."}}})}catch(e){document.getElementById("startBtn").disabled=false;document.getElementById("stopBtn").disabled=true;video.style.display="none";status.textContent="Kamera gagal dibuka: "+(e.message||e)+". Periksa izin kamera Safari dan HTTPS."}}
+function stopScan(){if(reader){reader.reset();reader=null}document.getElementById("video").style.display="none";document.getElementById("startBtn").disabled=false;document.getElementById("stopBtn").disabled=true;document.getElementById("scanStatus").textContent="Pemindaian dihentikan."}
+function renderList(){document.getElementById("count").textContent=products.length+" barang";document.getElementById("items").innerHTML=products.map(p=>`<div class="item"><b>${esc(p.name)}</b><br><small>${esc(p.barcode)}</small><div style="color:#13804a;font-weight:800">${rupiah(p.price)}</div></div>`).join("")}
+function renderAdminItems(){document.getElementById("adminItems").innerHTML=products.map(p=>`<div class="item"><div class="itemrow"><div><b>${esc(p.name)}</b><br><small>${esc(p.barcode)} · ${rupiah(p.price)}</small></div><div class="actions"><button class="secondary" onclick="editProduct('${esc(p.barcode)}')">Edit</button><button class="danger" onclick="deleteProduct('${esc(p.barcode)}')">Hapus</button></div></div></div>`).join("")}
+function renderAll(){renderList();if(adminOn)renderAdminItems()}
+function refreshAdmin(){const has=!!localStorage.getItem("ipos_admin_pin");document.getElementById("pinSetup").classList.toggle("hidden",has);document.getElementById("pinLogin").classList.toggle("hidden",!has);document.getElementById("adminPanel").classList.toggle("hidden",!adminOn);document.getElementById("loginCard").classList.toggle("hidden",adminOn);if(adminOn)renderAdminItems()}
+function createPin(){const a=document.getElementById("newPin").value,b=document.getElementById("confirmPin").value,m=document.getElementById("loginMsg");if(!/^\d{4,}$/.test(a)){m.textContent="PIN minimal 4 digit angka.";return}if(a!==b){m.textContent="Konfirmasi PIN tidak sama.";return}localStorage.setItem("ipos_admin_pin",a);adminOn=true;refreshAdmin()}
+function login(){const p=document.getElementById("adminPin").value;if(p===localStorage.getItem("ipos_admin_pin")){adminOn=true;refreshAdmin()}else document.getElementById("loginMsg").textContent="PIN salah."}
+function logout(){adminOn=false;clearForm();refreshAdmin()}
+function clearForm(){["fBarcode","fName","fPrice","editOriginal"].forEach(id=>document.getElementById(id).value="");document.getElementById("formTitle").textContent="Tambah barang";document.getElementById("formMsg").textContent=""}
+function saveProduct(){if(!adminOn)return;const barcode=document.getElementById("fBarcode").value.trim(),name=document.getElementById("fName").value.trim(),price=Number(document.getElementById("fPrice").value),original=document.getElementById("editOriginal").value;if(!barcode||!name||!Number.isFinite(price)||price<0){document.getElementById("formMsg").textContent="Lengkapi barcode, nama, dan harga dengan benar.";return}if(products.some(p=>p.barcode===barcode&&p.barcode!==original)){document.getElementById("formMsg").textContent="Barcode sudah terdaftar.";return}if(original){const i=products.findIndex(p=>p.barcode===original);if(i>=0)products[i]={barcode,name,price}}else products.push({barcode,name,price});persist();clearForm();document.getElementById("formMsg").textContent="Data berhasil disimpan."}
+function editProduct(code){const p=products.find(x=>x.barcode===code);if(!p)return;document.getElementById("fBarcode").value=p.barcode;document.getElementById("fName").value=p.name;document.getElementById("fPrice").value=p.price;document.getElementById("editOriginal").value=p.barcode;document.getElementById("formTitle").textContent="Edit barang";window.scrollTo({top:0,behavior:"smooth"})}
+function deleteProduct(code){if(!confirm("Hapus produk "+code+"?"))return;products=products.filter(p=>p.barcode!==code);persist()}
+function csvCell(s){return '"'+String(s).replace(/"/g,'""')+'"'}
+function exportCSV(){const rows=["barcode,nama,harga",...products.map(p=>[csvCell(p.barcode),csvCell(p.name),Number(p.price)].join(","))];const blob=new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="data-barang-ipos.csv";a.click();URL.revokeObjectURL(a.href);document.getElementById("csvMsg").textContent="File CSV berhasil dibuat."}
+function parseCSVLine(line){const out=[];let cur="",q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&q){cur+='"';i++}else if(c==='"')q=!q;else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out}
+function importCSV(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{let lines=String(r.result).replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim());let start=/barcode/i.test(lines[0])?1:0,added=0,updated=0;for(const line of lines.slice(start)){const row=parseCSVLine(line);if(row.length<3)continue;const barcode=row[0].trim(),name=row[1].trim(),price=Number(row[2].replace(/[^\d.-]/g,""));if(!barcode||!name||!Number.isFinite(price))continue;const i=products.findIndex(p=>p.barcode===barcode);if(i>=0){products[i]={barcode,name,price};updated++}else{products.push({barcode,name,price});added++}}persist();document.getElementById("csvMsg").textContent=`Impor selesai: ${added} barang baru, ${updated} diperbarui.`}catch(err){document.getElementById("csvMsg").textContent="Gagal membaca CSV: "+err.message}e.target.value=""};r.readAsText(file)}
+function resetDemo(){if(!confirm("Ganti seluruh data dengan 4 data demo?"))return;products=defaults.map(x=>({...x}));persist();document.getElementById("csvMsg").textContent="Data demo dipulihkan."}
+renderAll();
 </script>
-</body>
-</html>
+</body></html>
