@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a43">
+<title>iPOS Price Checker — Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:18px 14px 34px;max-width:560px;margin:auto;background:#f3f6f8;color:#172b3a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;margin:7px 2px 18px}h1{font-size:20px;margin:0}.muted{color:#708190;font-size:13px}.pill{background:#e3f5e9;color:#167343;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:700}
+.card{background:white;border:1px solid #e1e8ee;border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #102a4308}
+.hero{background:#102a43;color:white;border-radius:18px;padding:21px;text-align:center}.hero .ico{font-size:38px}.hero p{font-size:13px;color:#c8d5e0;margin:6px 0 0}
+button{border:0;border-radius:11px;padding:13px 14px;background:#1267a5;color:white;font-size:15px;font-weight:700;width:100%;cursor:pointer}button.alt{background:#eaf0f4;color:#23465e}input{width:100%;border:1px solid #ccd7df;border-radius:11px;padding:13px;font-size:16px;margin:7px 0 10px;background:#fff;color:#172b3a}
+.label{font-size:11px;letter-spacing:.7px;color:#718292;font-weight:800}.price{font-size:32px;color:#13804a;font-weight:850;margin-top:6px}.name{font-size:19px;font-weight:800;margin:8px 0 4px}.hidden{display:none}.row{display:flex;gap:8px}.row>*{flex:1}.notice{background:#eef4f7;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;color:#536b7c}.tabs{display:flex;gap:7px;margin:14px 0}.tabs button{font-size:13px;padding:11px 5px}.active{background:#102a43}.item{padding:12px 0;border-bottom:1px solid #edf1f4}.item:last-child{border:0}.item strong{display:block}.item small{display:block;color:#708190;margin:3px 0}.status{font-size:13px;margin-top:10px;line-height:1.5}footer{text-align:center;color:#81909c;font-size:11px;margin-top:20px}
+</style>
+</head>
+<body>
+<header><div><h1>IPOS PRICE CHECKER</h1><div class="muted">Demo pengecek harga jual</div></div><span class="pill">MODE DEMO</span></header>
+<div class="hero"><div class="ico">▥</div><b>SCAN BARCODE BARANG</b><p>Ambil foto barcode atau masukkan nomornya</p></div>
+<div class="tabs"><button id="tScan" class="active" onclick="tab('scan')">Scan / Cari</button><button id="tData" class="alt" onclick="tab('data')">Daftar barang</button></div>
+<section id="scan">
+ <div class="card">
+  <div class="label">SCAN DENGAN KAMERA</div>
+  <p class="muted">Tekan tombol di bawah. iPhone akan membuka kamera untuk mengambil foto barcode.</p>
+  <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+  <button onclick="document.getElementById('photo').click()">📷 Buka kamera / foto barcode</button>
+  <div id="cameraStatus" class="status muted">Jika pembacaan otomatis tidak didukung Safari, masukkan nomor barcode secara manual di bawah.</div>
+ </div>
+ <div class="card">
+  <div class="label">ATAU MASUKKAN BARCODE</div>
+  <input id="code" inputmode="numeric" placeholder="Ketik nomor barcode" autocomplete="off">
+  <button onclick="findItem()">Cek harga</button>
+ </div>
+ <div id="result" class="card hidden"></div>
+ <div class="notice">Data demo: 4 barang contoh. Ini belum berisi data asli iPOS. Fitur foto barcode mencoba pembacaan melalui Barcode Detection API jika browser mendukungnya.</div>
+</section>
+<section id="data" class="hidden">
+ <div class="card"><div class="label">DATABASE CONTOH</div><input id="q" placeholder="Cari nama atau barcode..." oninput="render()"><div id="items"></div></div>
+</section>
+<footer>iPOS Price Checker • Prototipe percobaan • Data contoh</footer>
+<script>
+const seed=[
+ {code:"8991234567890",name:"Roti Tawar",price:12000},
+ {code:"8991234567891",name:"Roti Burger",price:15000},
+ {code:"8991234567892",name:"Roti John",price:18000},
+ {code:"8991234567893",name:"Roti Manis",price:5000}
+];
+let db;try{db=JSON.parse(localStorage.getItem("ipos_price_demo")||"null")||seed}catch(e){db=seed}
+const rupiah=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+function tab(t){document.getElementById("scan").classList.toggle("hidden",t!=="scan");document.getElementById("data").classList.toggle("hidden",t!=="data");document.getElementById("tScan").className=t==="scan"?"active": "alt";document.getElementById("tData").className=t==="data"?"active":"alt";if(t==="data")render()}
+function findItem(code){code=(code||document.getElementById("code").value).trim();document.getElementById("code").value=code;let p=db.find(x=>x.code===code),r=document.getElementById("result");r.classList.remove("hidden");r.innerHTML=p?`<div class="label">BARANG DITEMUKAN</div><div class="name">${esc(p.name)}</div><div class="muted">Barcode: ${esc(p.code)}</div><hr style="border:0;border-top:1px solid #edf1f4;margin:14px 0"><div class="label">HARGA JUAL</div><div class="price">${rupiah(p.price)}</div>`:`<b>Barang tidak ditemukan</b><p class="muted">Barcode ${esc(code)} belum ada dalam database contoh.</p>`}
+function render(){let q=(document.getElementById("q").value||"").toLowerCase();document.getElementById("items").innerHTML=db.filter(p=>p.name.toLowerCase().includes(q)||p.code.includes(q)).map(p=>`<div class="item"><strong>${esc(p.name)}</strong><small>${esc(p.code)}</small><b>${rupiah(p.price)}</b></div>`).join("")||"<p class='muted'>Tidak ditemukan.</p>"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("code").addEventListener("keydown",e=>{if(e.key==="Enter")findItem()});
+document.getElementById("photo").addEventListener("change",async e=>{
+ const f=e.target.files&&e.target.files[0],s=document.getElementById("cameraStatus");if(!f)return;
+ if(!("BarcodeDetector" in window)){s.textContent="Foto berhasil diambil, tetapi Safari pada perangkat ini belum menyediakan pembaca barcode bawaan. Gunakan input barcode manual untuk demo ini.";return}
+ try{const bmp=await createImageBitmap(f);const detector=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","itf"]});const codes=await detector.detect(bmp);if(codes.length){s.textContent="Barcode terbaca: "+codes[0].rawValue;findItem(codes[0].rawValue)}else{s.textContent="Barcode belum terbaca. Coba foto lebih dekat dan pastikan barcode fokus."}}catch(err){s.textContent="Tidak dapat membaca foto barcode di browser ini. Silakan masukkan barcode manual."}
+});
+render();
+</script>
+</body>
+</html>
